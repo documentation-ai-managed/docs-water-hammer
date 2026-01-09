@@ -1,0 +1,119 @@
+---
+title: Introduction to Water Hammer
+description: Discover what Water Hammer is, its key features for documentation management, and how it streamlines organizing project docs.
+---
+
+## Overview
+
+Water Hammer provides a centralized platform where you manage all your project documentation. You create organized spaces for docs, collaborate with teams, and publish polished guides effortlessly. Streamline your workflow by replacing scattered files with a single, searchable hub.
+
+<Callout kind="info">
+Water Hammer supports Markdown, MDX, and integrates with Git for version control.
+</Callout>
+
+## Key Features
+
+Water Hammer offers powerful tools to enhance your documentation process.
+
+<Columns cols={3}>
+  <Card title="Organized Spaces" icon="folder" href="/docs/spaces">
+    Create dedicated spaces for each project. Group related docs and control access per team.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="/docs/collaboration">
+    Edit docs together with live previews. Comment and resolve changes like in a code review.
+  </Card>
+  <Card title="Custom Publishing" icon="globe" href="/docs/publishing">
+    Publish to custom domains or embed docs anywhere. Use themes matching your brand.
+  </Card>
+</Columns>
+
+## Core Benefits for Teams
+
+You save time by centralizing docs, reducing onboarding friction for new members. Teams stay aligned with always-up-to-date guides. Search across all spaces finds answers instantly.
+
+<Columns cols={2}>
+  <Card title="Faster Onboarding" icon="zap" horizontal>
+    New hires ramp up in hours, not days, using interactive guides and search.
+  </Card>
+  <Card title="Reduced Maintenance" icon="check-circle" horizontal>
+    Version history and Git sync keep docs current without manual merges.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://app.waterhammer.com` with your email.
+  </Step>
+  <Step title="New Space" icon="folder-plus">
+    Click "New Space" and name it for your project, like "API Docs".
+  </Step>
+  <Step title="Add First Doc" icon="file-plus">
+    Create a new MDX file. Use the editor for rich components.
+
+````mdx
+## Welcome
+
+Welcome to your first doc!
+
+<Callout kind="tip">
+Start editing here.
+</Callout>
+````
+
+  </Step>
+  <Step title="Publish" icon="rocket">
+    Hit "Publish" to generate a shareable link.
+  </Step>
+</Steps>
+
+## Embed Docs Example
+
+Integrate Water Hammer docs into your app.
+
+<CodeGroup tabs="React,Vanilla JS">
+````jsx
+// React example
+import { Embed } from '@waterhammer/embed';
+
+function DocsEmbed() {
+  return (
+    <Embed
+      spaceId="your-space-id"
+      docId="introduction"
+      height={600}
+    />
+  );
+}
+````
+
+````javascript
+// Vanilla JS
+const embed = document.createElement('iframe');
+embed.src = 'https://docs.waterhammer.com/embed/your-space-id/introduction';
+embed.height = 600;
+document.body.appendChild(embed);
+````
+</CodeGroup>
+
+## Quick Navigation
+
+<ExpandableGroup>
+  <Expandable title="Next Steps" default-open="true">
+    Explore these guides:
+
+    - [Quickstart](/quickstart) - Set up your first space
+    - [Authentication](/authentication) - Secure team access
+    - [Changelog](/changelog) - Latest updates
+  </Expandable>
+  <Expandable title="Need Help?">
+    Check our [support resources](/help-center) or contact support@waterhammer.com.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+Ready to dive deeper? Start with the <a href="/quickstart">Quickstart guide</a> to build your first doc space.
+</Callout>

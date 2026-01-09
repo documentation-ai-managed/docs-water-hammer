@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Review the latest updates, new features, and improvements in Water Hammer.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases. Water Hammer evolves rapidly with new features, performance improvements, and bug fixes. Review the details below to see what's changed and how it impacts your workflow.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for teams, allowing multiple users to edit documents simultaneously.
+- Introduced version history with diff views to track changes over time.
+
+## Improvements
+
+- Enhanced search functionality with full-text indexing for faster results across all documents.
+- Optimized rendering engine for `<50ms` load times on large documentation sites.
+
+## Bug Fixes
+
+- Fixed sync issues when switching between branches in the editor.
+- Resolved export errors for MDX files containing custom components.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated GitHub sync for seamless version control integration.
+- Added custom themes support using your brand color like `#3B82F6`.
+
+## Bug Fixes
+
+- Corrected authentication flow for OAuth providers.
+- Patched vulnerability in webhook handling (security improvement).
+
+## Improvements
+
+- Reduced bundle size by 30% for faster initial loads.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX editor with live preview and syntax highlighting.
+- Project organization with spaces and folders for documentation management.
+
+## Breaking Changes
+
+- Updated configuration format from JSON to YAML for better readability.
+
+## Initial Setup
+
+- Basic authentication with API keys (`YOUR_API_KEY`).
+
+</Update>
+
+## Migration Guides
+
+Upgrading Water Hammer? Follow these steps to ensure a smooth transition. Each guide addresses specific version jumps.
+
+<Callout kind="alert">
+  Always back up your projects before migrating. Test in a staging environment first.
+</Callout>
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export all projects using the built-in CLI tool.
+
+````bash
+npx water-hammer export --project=my-docs --output=backup/
+````
+
+  </Step>
+  <Step title="Update Configuration" icon="settings">
+
+    Convert your config from JSON to YAML.
+
+<CodeGroup tabs="Before,After">
+````json
+{
+  "apiKey": "YOUR_API_KEY",
+  "theme": "#3B82F6"
+}
+````
+````yaml
+apiKey: YOUR_API_KEY
+theme: "#3B82F6"
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Run Migration Script" icon="play">
+
+    Execute the updater.
+
+````bash
+npx water-hammer migrate --from=v1.0.0 --to=v1.2.0
+````
+
+  </Step>
+  <Step title="Verify and Deploy" icon="check-circle">
+
+    Test your documentation site at `https://docs.example.com` and redeploy.
+
+  </Step>
+</Steps>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Get started with Water Hammer basics.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first project in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API with keys and OAuth.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Migration for Custom Components" default-open="false">
+
+If you use custom JSX components, update your imports:
+
+````jsx
+// Old
+import { CustomCard } from './components';
+
+// New
+import { Card } from '@water-hammer/ui';
+````
+
+Review the full changelog in your project dashboard at `https://dashboard.example.com`.
+
+</Expandable>

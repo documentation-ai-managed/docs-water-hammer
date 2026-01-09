@@ -1,0 +1,112 @@
+---
+title: Core Features
+description: Learn about Water Hammer's essential tools for organizing, editing, and collaborating on project documentation.
+---
+
+## Overview
+
+Water Hammer provides powerful features to streamline your documentation workflow. You organize content with intuitive folder structures, collaborate in real time with team members, track changes through version history, and quickly find information using advanced search tools. These core capabilities help you maintain a single source of truth for your project docs.
+
+<Columns cols={2}>
+  <Card title="Document Structuring" icon="folder" href="#document-structuring">
+    Build hierarchical folder systems to keep docs organized.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="#real-time-collaboration">
+    Edit docs simultaneously with your team.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track and revert changes effortlessly.
+  </Card>
+  <Card title="Search Tools" icon="search" href="#search-tools">
+    Find content fast with filters and queries.
+  </Card>
+</Columns>
+
+## Document Structuring and Folders
+
+You create and manage folder hierarchies to structure your documentation logically. Folders support nesting, making it easy to group related docs like API references under a parent folder.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Navigate to your workspace root. Click the `{New Folder}` button and enter a name like `API Docs`.
+  </Step>
+  <Step title="Nest Folders" icon="folder-plus">
+    Drag and drop a folder into another to create subfolders, such as `API Docs > Endpoints`.
+  </Step>
+  <Step title="Move Documents" icon="move">
+    Select docs and use the `{Move}` option to reorganize into folders.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive folder names like `v2.0` for versioned sections to maintain clarity.
+</Callout>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Project Docs]
+    B --> C[API Docs]
+    C --> D[Endpoints]
+    C --> E[Authentication]
+    B --> F[User Guides]
+```
+
+## Real-time Collaboration
+
+Invite team members to edit docs simultaneously. Changes appear instantly, with user avatars showing who's active.
+
+<Tabs>
+  <Tab title="Invite Collaborators" icon="user-plus">
+    In doc settings, add emails or workspace members. They gain edit access immediately.
+  </Tab>
+  <Tab title="Live Editing" icon="edit-3">
+    Open the same doc. See cursors and highlights for concurrent edits.
+  </Tab>
+  <Tab title="Comments" icon="message-circle">
+    Highlight text and add comments for feedback without altering content.
+  </Tab>
+</Tabs>
+
+## Version History and Revisions
+
+Every edit creates a revision. You view diffs, restore previous versions, or compare changes side-by-side.
+
+<Expandable title="How to Restore a Version" default-open="true">
+  1. Open the doc's `{History}` panel.
+  2. Select a revision timestamp.
+  3. Click `{Restore}` to revert.
+
+  <Image
+    src="https://via.placeholder.com/800x400?text=Version+History+Panel"
+    alt="Version history panel showing diffs and restore options"
+    width="800"
+    height="400"
+  />
+</Expandable>
+
+| Action | Description |
+|--------|-------------|
+| View Diff | See exact changes between revisions |
+| Restore | Revert to a specific version |
+| Download | Export a revision as MDX |
+
+## Search and Filtering Tools
+
+Search across all docs with full-text queries. Filter by folder, tags, or author for precise results.
+
+<CodeGroup tabs="Basic,Advanced">
+  ```javascript
+  // Search query examples
+  search("API authentication")
+  ```
+  ```javascript
+  // Filtered search
+  search("deployment", {folder: "API Docs", tags: ["v2"]})
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Pro tip: Use quotes for exact phrases, like `"real-time collaboration"`, to narrow results.
+</Callout>
+
+These features integrate seamlessly, empowering you to build scalable documentation. Start by structuring your folders, then invite your team to collaborate.

@@ -1,0 +1,176 @@
+---
+title: Integrations and Extensions
+description: Connect Water Hammer to external tools and services to enhance your documentation workflow.
+---
+
+## Overview
+
+Extend Water Hammer by integrating with third-party services, setting up webhooks for real-time notifications, exporting content to other platforms, and using custom API calls. These features help you automate workflows, sync data across tools, and customize your documentation setup.
+
+<Callout kind="info">
+  All integrations require a valid API key from your Water Hammer dashboard at `https://dashboard.example.com`.
+</Callout>
+
+## Popular Integrations
+
+Connect Water Hammer to popular tools using pre-built integrations. Start by navigating to the Integrations tab in your dashboard.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Send documentation updates and notifications directly to Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync docs with repositories for version control and pull request previews.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com">
+    Build no-code automations with 5000+ apps using Zapier triggers.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Set up webhooks to receive real-time events like page updates or new comments. Webhooks POST JSON payloads to your specified URL.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    In your dashboard, go to Settings > Webhooks > New Webhook.
+
+    Enter your endpoint URL, such as `https://your-webhook-url.com/waterhammer`.
+  </Step>
+  <Step title="Select Events" icon="settings">
+    Choose events: `page.updated`, `comment.created`, `user.invited`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test event and verify the payload.
+  </Step>
+</Steps>
+
+Example payload for a `page.updated` event:
+
+<CodeGroup tabs="JSON,cURL">
+```json
+{
+  "event": "page.updated",
+  "page_id": "doc_123abc",
+  "timestamp": 1699123456,
+  "user_id": "user_456def"
+}
+```
+
+````bash
+curl -X POST https://your-webhook-url.com/waterhammer \
+  -H "Content-Type: application/json" \
+  -d '{
+    "event": "page.updated",
+    "page_id": "doc_123abc"
+  }'
+````
+</CodeGroup>
+
+## Export Options
+
+Export your documentation to various formats for sharing or migration.
+
+<Tabs>
+  <Tab title="Markdown" icon="file-text">
+    Download pages as Markdown files.
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+      https://api.example.com/v1/pages/doc_123abc/export?format=markdown
+    ```
+  </Tab>
+  <Tab title="PDF" icon="file">
+    Generate PDF exports with custom styling.
+
+    <Callout kind="tip">
+      PDFs include table of contents and page numbers by default.
+    </Callout>
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+      https://api.example.com/v1/pages/export/pdf \
+      -d '{"page_ids": ["doc_123abc", "doc_789xyz"]}'
+    ```
+  </Tab>
+  <Tab title="HTML" icon="code">
+    Export as a static HTML site.
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+      https://api.example.com/v1/spaces/SPACE_ID/export?format=html
+    ```
+  </Tab>
+</Tabs>
+
+## Custom API Usage
+
+Build custom integrations using Water Hammer's REST API at `https://api.example.com/v1`.
+
+<ParamField path="page_id" param-type="string" required="true">
+  Unique page identifier, e.g., `doc_123abc`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<ParamField query="format" param-type="string" required="false">
+  Export format: `markdown`, `pdf`, or `html`.
+</ParamField>
+
+Example request to update a page:
+
+<Request tabs="cURL,JavaScript">
+````bash
+curl -X PATCH https://api.example.com/v1/pages/doc_123abc \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Updated Documentation",
+    "content": "# New content here"
+  }'
+````
+
+````javascript
+const response = await fetch('https://api.example.com/v1/pages/doc_123abc', {
+  method: 'PATCH',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    title: 'Updated Documentation',
+    content: '# New content here'
+  })
+});
+````
+</Request>
+
+<Response tabs="200">
+```json
+{
+  "success": true,
+  "page_id": "doc_123abc",
+  "updated_at": "2023-11-01T12:00:00Z"
+}
+```
+</Response>
+
+<Expandable title="Advanced: Webhook Verification" default-open="false">
+  Verify webhook signatures using HMAC SHA-256.
+
+  Compute signature with your webhook secret and compare:
+
+  ```javascript
+  const crypto = require('crypto');
+  const signature = crypto
+    .createHmac('sha256', 'YOUR_WEBHOOK_SECRET')
+    .update(payload)
+    .digest('hex');
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  Review the full API reference in your dashboard for rate limits and pagination.
+</Callout>

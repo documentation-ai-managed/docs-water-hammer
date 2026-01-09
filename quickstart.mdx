@@ -1,0 +1,113 @@
+---
+title: Getting Started
+description: Set up your Water Hammer account and create your first documentation space quickly and easily.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+Before starting, ensure you have:
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- No prior installation required – everything runs in the browser
+</Callout>
+
+## Create Your Account
+
+Follow these steps to sign up for Water Hammer.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, create a password, and verify with CAPTCHA.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox and click the verification link sent to your email.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Select your role (e.g., Developer, Manager) and set workspace preferences.
+  </Step>
+</Steps>
+
+## Set Up Your Initial Workspace
+
+After account creation, configure your first workspace.
+
+<Tabs>
+  <Tab title="Personal Workspace" icon="user">
+    <Steps>
+      <Step title="Create Workspace">
+        Click **New Workspace** and name it `My Project Docs`.
+      </Step>
+      <Step title="Invite Collaborators">
+        Add team members via email invites.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Team Workspace" icon="users">
+    <Steps>
+      <Step title="Create Team Workspace">
+        From the dashboard, select **Team Workspace** and invite members first.
+      </Step>
+      <Step title="Set Permissions">
+        Assign roles like Editor or Viewer.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Add Your First Document
+
+Create a documentation page using MDX syntax.
+
+<Steps>
+  <Step title="New Document" icon="file-plus">
+    In your workspace, click **New Document** and title it `Introduction`.
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Use the editor to add frontmatter and content. Here's an example:
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX,YAML">
+  ```mdx
+  ---
+  title: Project Introduction
+  description: Overview of our documentation.
+  ---
+
+  ## Welcome
+
+  This is your first MDX document in Water Hammer.
+  ```
+  ```yaml
+  # YAML Frontmatter example
+  title: "API Reference"
+  description: "Complete API docs"
+  tags: ["api", "reference"]
+  ```
+</CodeGroup>
+
+Preview and publish by clicking **Save & Publish**.
+
+## Basic Interface Tour
+
+Explore the main interface elements.
+
+<Columns cols={3}>
+  <Card title="Editor Panel" icon="edit-3" href="#editor">
+    Real-time MDX editor with live preview, syntax highlighting, and auto-save.
+  </Card>
+  <Card title="Sidebar Navigation" icon="menu" href="#navigation">
+    Workspace tree, search, and quick links to recent documents.
+  </Card>
+  <Card title="Publish Settings" icon="globe" href="#publish">
+    Control visibility, SEO, and custom domains for published docs.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+Ready to dive deeper? Check the [full interface guide](/introduction) or start collaborating on your first space.
+</Callout>
