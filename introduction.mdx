@@ -1,28 +1,33 @@
 ---
 title: Introduction to Water Hammer
-description: Discover what Water Hammer is, its key features for documentation management, and how it streamlines organizing project docs.
+description: >-
+  Discover what Water Hammer is, its key features for documentation management,
+  and how it streamlines organizing project docs.
 ---
-
 ## Overview
 
 Water Hammer provides a centralized platform where you manage all your project documentation. You create organized spaces for docs, collaborate with teams, and publish polished guides effortlessly. Streamline your workflow by replacing scattered files with a single, searchable hub.
 
-<Callout kind="info">
-Water Hammer supports Markdown, MDX, and integrates with Git for version control.
+/
+
+<Callout kind="info" collapsed="false">
+  Water Hammer supports Markdown, MDX, and integrates with Git for version control.
 </Callout>
 
 ## Key Features
 
 Water Hammer offers powerful tools to enhance your documentation process.
 
-<Columns cols={3}>
-  <Card title="Organized Spaces" icon="folder" href="/docs/spaces">
+<Columns cols="3">
+  <Card title="Organized Spaces" href="/docs/spaces" icon="folder" horizontal="false">
     Create dedicated spaces for each project. Group related docs and control access per team.
   </Card>
-  <Card title="Real-time Collaboration" icon="users" href="/docs/collaboration">
+
+  <Card title="Real-time Collaboration" href="/docs/collaboration" icon="users" horizontal="false">
     Edit docs together with live previews. Comment and resolve changes like in a code review.
   </Card>
-  <Card title="Custom Publishing" icon="globe" href="/docs/publishing">
+
+  <Card title="Custom Publishing" href="/docs/publishing" icon="globe" horizontal="false">
     Publish to custom domains or embed docs anywhere. Use themes matching your brand.
   </Card>
 </Columns>
@@ -31,11 +36,12 @@ Water Hammer offers powerful tools to enhance your documentation process.
 
 You save time by centralizing docs, reducing onboarding friction for new members. Teams stay aligned with always-up-to-date guides. Search across all spaces finds answers instantly.
 
-<Columns cols={2}>
-  <Card title="Faster Onboarding" icon="zap" horizontal>
+<Columns cols="2">
+  <Card title="Faster Onboarding" icon="zap">
     New hires ramp up in hours, not days, using interactive guides and search.
   </Card>
-  <Card title="Reduced Maintenance" icon="check-circle" horizontal>
+
+  <Card title="Reduced Maintenance" icon="check-circle">
     Version history and Git sync keep docs current without manual merges.
   </Card>
 </Columns>
@@ -45,27 +51,29 @@ You save time by centralizing docs, reducing onboarding friction for new members
 Get up and running in minutes.
 
 <Steps>
-  <Step title="Create Account" icon="user-plus">
+  <Step title="Create Account" icon="user-plus" title-type="p">
     Sign up at `https://app.waterhammer.com` with your email.
   </Step>
-  <Step title="New Space" icon="folder-plus">
+
+  <Step title="New Space" icon="folder-plus" title-type="p">
     Click "New Space" and name it for your project, like "API Docs".
   </Step>
-  <Step title="Add First Doc" icon="file-plus">
+
+  <Step title="Add First Doc" icon="file-plus" title-type="p">
     Create a new MDX file. Use the editor for rich components.
 
-````mdx
-## Welcome
+    ```mdx
+    ## Welcome
 
-Welcome to your first doc!
+    Welcome to your first doc!
 
-<Callout kind="tip">
-Start editing here.
-</Callout>
-````
-
+    <Callout kind="tip">
+    Start editing here.
+    </Callout>
+    ```
   </Step>
-  <Step title="Publish" icon="rocket">
+
+  <Step title="Publish" icon="rocket" title-type="p">
     Hit "Publish" to generate a shareable link.
   </Step>
 </Steps>
@@ -74,29 +82,29 @@ Start editing here.
 
 Integrate Water Hammer docs into your app.
 
-<CodeGroup tabs="React,Vanilla JS">
-````jsx
-// React example
-import { Embed } from '@waterhammer/embed';
+<CodeGroup show-lines="true" tabs={[]}>
+  ```jsx
+  // React example
+  import { Embed } from '@waterhammer/embed';
 
-function DocsEmbed() {
-  return (
-    <Embed
-      spaceId="your-space-id"
-      docId="introduction"
-      height={600}
-    />
-  );
-}
-````
+  function DocsEmbed() {
+    return (
+      <Embed
+        spaceId="your-space-id"
+        docId="introduction"
+        height={600}
+      />
+    );
+  }
+  ```
 
-````javascript
-// Vanilla JS
-const embed = document.createElement('iframe');
-embed.src = 'https://docs.waterhammer.com/embed/your-space-id/introduction';
-embed.height = 600;
-document.body.appendChild(embed);
-````
+  ```javascript
+  // Vanilla JS
+  const embed = document.createElement('iframe');
+  embed.src = 'https://docs.waterhammer.com/embed/your-space-id/introduction';
+  embed.height = 600;
+  document.body.appendChild(embed);
+  ```
 </CodeGroup>
 
 ## Quick Navigation
@@ -106,14 +114,18 @@ document.body.appendChild(embed);
     Explore these guides:
 
     - [Quickstart](/quickstart) - Set up your first space
+
     - [Authentication](/authentication) - Secure team access
+
     - [Changelog](/changelog) - Latest updates
   </Expandable>
-  <Expandable title="Need Help?">
-    Check our [support resources](/help-center) or contact support@waterhammer.com.
+
+  <Expandable title="Need Help?" default-open="false">
+    Check our [support resources](/help-center) or contact [support@waterhammer.com](mailto:support@waterhammer.com).
   </Expandable>
 </ExpandableGroup>
 
-<Callout kind="tip">
-Ready to dive deeper? Start with the <a href="/quickstart">Quickstart guide</a> to build your first doc space.
+<Callout kind="tip" collapsed="false">
+  Ready to dive deeper? Start with the [Quickstart guide](/quickstart) to build your first doc space.
 </Callout>
+
